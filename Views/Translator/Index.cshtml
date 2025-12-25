@@ -1,0 +1,48 @@
+﻿@model AzureP33.Models.TranslatorViewModel
+
+<h2>Перекладач</h2>
+
+<form asp-action="Index" method="post">
+    <div class="row">
+
+        <div class="col-md-5">
+            <label>Текст, що буде перекладатись</label>
+
+            <select asp-for="SourceLanguage" class="form-select">
+                <option value="uk">Ukrainian</option>
+                <option value="ru">Russian</option>
+                <option value="en">English</option>
+            </select>
+
+            <textarea asp-for="InputText"
+                      class="form-control"
+                      rows="5"
+                      placeholder="Введіть текст"></textarea>
+        </div>
+
+        <div class="col-md-2 text-center mt-4">
+            <button type="submit" class="btn btn-success">
+                Перекласти
+            </button>
+        </div>
+
+        <div class="col-md-5">
+            <label>Результат перекладу</label>
+
+            <select asp-for="TargetLanguage" class="form-select">
+                <option value="en">English</option>
+                <option value="uk">Ukrainian</option>
+                <option value="ru">Russian</option>
+            </select>
+
+            <textarea class="form-control"
+                      rows="5"
+                      readonly
+                      disabled>@Model.TranslatedText</textarea>
+        </div>
+    </div>
+
+    <div class="text-danger mt-2">
+        @Html.ValidationSummary()
+    </div>
+</form>
